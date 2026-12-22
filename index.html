@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breno Prado · Apresentação Pessoal · Embraer</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --bg:#FCF6EA;
+    --bg-2:#FDFAF3;
+    --ink:#16161A;
+    --body:#6F6B62;
+    --label:#8A8576;
+    --line:#D9D2C3;
+    --brand:#0B63C1;
+    --accent:#2E78D2;
+    --accent-soft:#B5D2F8;
+    --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --sans:'Source Sans 3', 'Segoe UI', Roboto, Arial, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1b1b1d;overflow:hidden}
+  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- stage (1600x900, scaled to fit any resolution) ---------- */
+  #viewport{position:fixed;inset:0;overflow:hidden}
+  #deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;transform:translate(-50%,-50%);background:var(--bg);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .slide{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+  .slide.active{opacity:1;visibility:visible}
+
+  /* ---------- shared pieces ---------- */
+  .label{position:absolute;top:56px;left:80px;font:600 18px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--label);z-index:2}
+  .logo{position:absolute;top:50px;right:80px;height:36px;width:auto;z-index:2}
+  .divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--line)}
+  .half-right{position:absolute;top:0;bottom:0;left:50%;right:0;background:var(--bg-2)}
+  .serif{font-family:var(--serif)}
+  .h-lg{font:400 46px/1.12 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+  .rule{width:180px;height:3px;background:var(--brand);border-radius:2px}
+  strong{color:var(--ink);font-weight:600}
+
+  /* enter animations */
+  .slide .anim{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+  .slide.active .anim{opacity:1;transform:none}
+  .slide.active .d1{transition-delay:.10s}.slide.active .d2{transition-delay:.20s}
+  .slide.active .d3{transition-delay:.30s}.slide.active .d4{transition-delay:.40s}
+  .slide.active .d5{transition-delay:.50s}
+
+  /* ---------- 1 · CAPA + QUEM SOU EU ---------- */
+  #s1 .divider{left:54%}
+  #s1 .half-right{left:54%}
+  #s1 .left{position:absolute;left:80px;top:120px;bottom:56px;width:730px;display:flex;flex-direction:column;justify-content:center}
+  #s1 .kicker{font:400 28px/1 var(--serif);color:var(--label);margin-bottom:14px}
+  #s1 .name{font:400 66px/1.05 var(--serif);letter-spacing:-.015em;color:var(--ink)}
+  #s1 .rule{margin-top:22px}
+  #s1 .sub{margin-top:22px;font:400 22px/1.4 var(--sans);color:var(--body)}
+  #s1 .facts{list-style:none;margin-top:32px}
+  #s1 .facts li{display:flex;gap:18px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line);font:400 21px/1.42 var(--sans);color:var(--body)}
+  #s1 .facts li:last-child{border-bottom:1px solid var(--line)}
+  #s1 .facts li span.n{font:500 16px/1 var(--mono);color:var(--brand);min-width:28px}
+  #s1 .right{position:absolute;left:54%;right:0;top:114px;bottom:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 52px}
+  #s1 .photo-wrap{width:100%;max-width:600px;border-radius:14px;overflow:hidden;box-shadow:0 24px 52px -18px rgba(20,20,40,.32),0 0 0 10px #fff,0 0 0 11px var(--line)}
+  #s1 .photo{width:100%;height:auto;display:block}
+  #s1 .caption{margin-top:24px;font:500 16px/1 var(--mono);letter-spacing:.03em;color:var(--label)}
+
+  /* ---------- 2 · MINHA TRAJETÓRIA ---------- */
+  #s2 .col{position:absolute;top:120px;bottom:54px;display:flex;flex-direction:column;justify-content:center}
+  #s2 .col.left{left:80px;width:650px}
+  #s2 .col.right{left:880px;right:80px}
+  #s2 .brand-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+  #s2 .m-logo{height:36px;width:auto;object-fit:contain}
+  #s2 .m-logo.uni{height:42px}
+  #s2 .years{font:500 16px/1 var(--mono);color:var(--brand);letter-spacing:.04em;white-space:nowrap}
+  #s2 .h-lg{margin-bottom:12px}
+  #s2 .intro{font:400 20px/1.48 var(--sans);color:var(--body);margin-bottom:24px}
+  #s2 .sub-uni{font:400 20px/1.4 var(--sans);color:var(--body);margin-bottom:14px}
+  #s2 .list{list-style:none}
+  #s2 .list li{display:flex;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line);font:400 19.5px/1.44 var(--sans);color:var(--body)}
+  #s2 .list li:last-child{border-bottom:1px solid var(--line)}
+  #s2 .list li span.n{font:500 15px/1 var(--mono);color:var(--brand);min-width:26px}
+  #s2 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  #s2 .tag{display:inline-block;font:600 13.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--brand);border:1.5px solid var(--accent-soft);background:#fff;border-radius:999px;padding:7px 13px}
+  #s2 .highlight-card{padding:18px 22px;border:1px solid var(--line);border-left:3.5px solid var(--brand);background:#fff;border-radius:0 12px 12px 0;margin-bottom:22px}
+  #s2 .card-eyebrow{font:600 13.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+  #s2 .highlight-card p{font:400 19px/1.48 var(--sans);color:var(--body)}
+  #s2 .monitoria{padding-top:18px;border-top:1px solid var(--line)}
+  #s2 .monitoria h5{font:600 14px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--label);margin-bottom:10px}
+  #s2 .monitoria p{font:400 19.5px/1.46 var(--sans);color:var(--body)}
+
+  /* ---------- 3 · COMPETÊNCIAS, CURSOS & IDIOMAS ---------- */
+  #s3 .left{position:absolute;left:80px;top:120px;bottom:54px;width:650px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+  #s3 .right{position:absolute;left:880px;right:80px;top:120px;bottom:54px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  #s3 .sec-h{font:600 14px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--label);margin-bottom:10px}
+  #s3 .chips{display:flex;flex-wrap:wrap;gap:8px}
+  #s3 .chips span{font:500 16px/1 var(--mono);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 13px}
+  #s3 .chips.soft span{font:400 18.5px/1 var(--serif);padding:9px 15px}
+  #s3 .certs{list-style:none}
+  #s3 .certs li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--line);font:400 19px/1.3 var(--sans);color:var(--ink)}
+  #s3 .certs li:last-child{border-bottom:1px solid var(--line)}
+  #s3 .certs span{font:500 14px/1 var(--mono);color:var(--label);white-space:nowrap}
+  #s3 .lang-box{padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;font:400 18px/1.4 var(--sans);color:var(--body)}
+  #s3 .lang-box span{color:var(--label);font-size:16.5px}
+  #s3 .callout{padding:15px 19px;border-left:3px solid var(--brand);background:#fff;border-radius:0 12px 12px 0;font:400 18.5px/1.44 var(--sans);color:var(--body)}
+  #s3 .sdd-note{padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;font:400 17.5px/1.45 var(--sans);color:var(--body)}
+
+  /* ---------- 4 · DOIS PROJETOS NA PRÁTICA ---------- */
+  #s4 .col{position:absolute;top:120px;bottom:54px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  #s4 .col.left{left:80px;width:650px}
+  #s4 .col.right{left:880px;right:80px}
+  #s4 .proj-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #s4 .proj-eyebrow{font:600 14.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--label)}
+  #s4 .repo{font:500 13px/1 var(--mono);color:var(--brand);white-space:nowrap}
+  #s4 .repo:hover{text-decoration:underline}
+  #s4 .proj-title{font:400 37px/1.12 var(--serif);letter-spacing:-.01em;color:var(--ink);margin-top:-6px}
+  #s4 .proj-desc{font:400 20px/1.46 var(--sans);color:var(--body)}
+
+  #s4 .chart-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+  #s4 .chart-title{font:600 13.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--label);margin-bottom:14px}
+  #s4 .mini-chart{display:grid;gap:11px}
+  #s4 .bar-row{display:grid;grid-template-columns:168px 1fr 64px;align-items:center;gap:14px}
+  #s4 .bar-row .nm{font:400 18px/1.1 var(--sans);color:var(--body)}
+  #s4 .bar-row .val{font:500 17px/1 var(--mono);color:var(--body);text-align:right}
+  #s4 .track{height:20px;background:#EFE8DA;border-radius:5px;overflow:hidden}
+  #s4 .fill{height:100%;width:0;background:#CFC6B4;border-radius:5px;transition:width 1s cubic-bezier(.2,.7,.2,1) .35s}
+  #s4.active .fill{width:var(--w)}
+  #s4 .win .fill{background:var(--brand)}
+  #s4 .win .nm,#s4 .win .val{color:var(--ink);font-weight:600}
+
+  #s4 .takeaway{padding:15px 19px;border-left:3px solid var(--brand);background:#fff;border-radius:0 12px 12px 0;font:400 18.5px/1.44 var(--sans);color:var(--body)}
+  #s4 .tech-chips{display:flex;flex-wrap:wrap;gap:8px}
+  #s4 .tech-chips span{font:500 13.5px/1 var(--mono);color:var(--label);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+
+  /* ---------- 5 · PILAR EMBRAER + POR QUE A EMBRAER + CONTATOS ---------- */
+  #s5 .left{position:absolute;left:80px;top:120px;bottom:54px;width:650px;display:flex;flex-direction:column;justify-content:center}
+  #s5 .eyebrow{font:600 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--label);margin-bottom:14px}
+  #s5 .qmark{font:600 100px/0.52 var(--serif);color:var(--accent-soft);height:42px}
+  #s5 .headline{font:400 46px/1.12 var(--serif);color:var(--brand);margin-top:12px}
+  #s5 .desc{margin-top:20px;font:400 20.5px/1.48 var(--sans);color:var(--body)}
+  #s5 .closing{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+  #s5 .thanks{font:400 32px/1.15 var(--serif);color:var(--ink);margin-bottom:16px}
+  #s5 .contacts{display:flex;flex-direction:column;gap:9px}
+  #s5 .contact-link{display:inline-flex;align-items:center;gap:11px;font:500 16.5px/1.2 var(--mono);color:var(--body);width:fit-content;transition:color .2s}
+  #s5 .contact-link:hover{color:var(--brand)}
+  #s5 .contact-link svg{width:18px;height:18px;flex:none;color:var(--brand)}
+
+  #s5 .right{position:absolute;left:880px;right:80px;top:120px;bottom:54px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+  #s5 .item .t{font:600 23px/1.32 var(--sans);color:var(--ink);display:flex;gap:14px}
+  #s5 .item .t b{font:500 17px/1.5 var(--mono);color:var(--brand);min-width:26px}
+  #s5 .item .p{margin:9px 0 0 40px;font:400 20px/1.45 var(--sans);color:var(--body);padding-left:16px;border-left:2px solid var(--accent-soft)}
+  #s5 .avail{margin-top:4px;align-self:flex-start;margin-left:40px;font:500 13px/1 var(--mono);white-space:nowrap;color:var(--brand);background:#fff;border:1.5px solid var(--accent-soft);border-radius:999px;padding:10px 16px}
+
+  /* ---------- chrome (fora do slide, oculto na impressão) ---------- */
+  #progress{position:fixed;left:0;bottom:0;height:3px;background:var(--brand);transition:width .35s ease;z-index:5}
+  #counter{position:fixed;right:18px;bottom:12px;font:500 13px/1 var(--mono);color:#9a9aa0;z-index:5;opacity:.75;display:flex;align-items:center;gap:14px}
+  #counter a{color:#b8b8c0;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:4px 8px;transition:color .2s,border-color .2s}
+  #counter a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+  #hint{position:fixed;left:18px;bottom:12px;font:400 13px/1 var(--sans);color:#9a9aa0;z-index:5;opacity:.75;transition:opacity 1s}
+
+  /* ---------- export em PDF (1600x900 exato, 5 páginas) ---------- */
+  @page{size:1600px 900px;margin:0}
+  @media print{
+    html,body{background:none;overflow:visible;height:auto}
+    #viewport{position:static;display:block}
+    #deck{position:static;left:auto;top:auto;transform:none!important;box-shadow:none;width:auto;height:auto;overflow:visible;background:none}
+    .slide{position:relative;width:1600px;height:900px;opacity:1;visibility:visible;page-break-after:always;break-after:page;overflow:hidden}
+    .slide:last-child{page-break-after:auto;break-after:auto}
+    .slide .anim{opacity:1;transform:none}
+    #s4 .fill{width:var(--w)!important;transition:none!important}
+    #progress,#counter,#hint{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="deck">
+
+  <!-- 1 · CAPA + QUEM SOU EU -->
+  <section class="slide" id="s1">
+    <div class="half-right"></div><div class="divider"></div>
+    <div class="label">Programa de Estágio 2027 · Quem sou eu</div>
+    <img class="logo" src="assets/embraer_logo.svg" alt="Embraer">
+    <div class="left">
+      <div class="kicker anim">Prazer, eu sou o</div>
+      <h1 class="name anim d1">Breno Porto<br>Pinheiro do Prado</h1>
+      <div class="rule anim d2"></div>
+      <p class="sub anim d2">Nascido e criado em São José dos Campos · Ciência da Computação na UNIFESP</p>
+      <ul class="facts">
+        <li class="anim d3"><span class="n">01</span><span><strong>Tudo começou com um PS2 aos 6 anos</strong> — ganhei meu primeiro videogame na infância e a curiosidade por entender como a tecnologia funciona nunca mais parou</span></li>
+        <li class="anim d4"><span class="n">02</span><span><strong>Esporte fora da tela</strong> — jogo tênis nos finais de semana para espairecer a mente e tênis de mesa nos intervalos da faculdade</span></li>
+        <li class="anim d5"><span class="n">03</span><span><strong>Cultura geek &amp; desafios</strong> — fã de filmes, séries e jogos como <em>Dark Souls</em> e <em>Elden Ring</em> (paciência, tentativa e <em>debugging</em> na prática)</span></li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="photo-wrap anim d2">
+        <img class="photo" src="assets/breno_akira.png" alt="Breno na CCXP ao lado da moto do Akira">
+      </div>
+      <div class="caption anim d4">CCXP · Moto do Akira</div>
+    </div>
+  </section>
+
+  <!-- 2 · MINHA TRAJETÓRIA -->
+  <section class="slide" id="s2">
+    <div class="half-right"></div><div class="divider"></div>
+    <div class="label">Minha Trajetória · Base &amp; Formação Acadêmica</div>
+    <img class="logo" src="assets/embraer_logo.svg" alt="Embraer">
+
+    <div class="col left">
+      <div class="brand-row anim">
+        <img class="m-logo" src="assets/instituto_logo.png" alt="Instituto Embraer">
+        <span class="years">2021 — 2023</span>
+      </div>
+      <h2 class="h-lg anim d1">Colégio Embraer</h2>
+      <p class="intro anim d1">Onde dei meus primeiros passos na programação, aprendi a trabalhar em equipe sob prazos reais e vivi de perto os valores da Embraer.</p>
+      <ul class="list">
+        <li class="anim d2"><span class="n">01</span><span><strong>Space Shooters (Projeto Certificado)</strong> — Jogo feito em trio nas aulas de informática, escolhido pelo líder técnico para apresentar o laboratório a visitantes.</span></li>
+        <li class="anim d3"><span class="n">02</span><span><strong>Hackathon PMI &amp; Instituto Embraer</strong> — Resolução estruturada de problemas em equipe multidisciplinar com entrega rápida.</span></li>
+        <li class="anim d4"><span class="n">03</span><span><strong>Simula Jovem ONU &amp; Trilha de Exatas</strong> — Comunicação, argumentação e base analítica que me guiaram até a computação.</span></li>
+      </ul>
+    </div>
+
+    <div class="col right">
+      <div class="brand-row anim">
+        <img class="m-logo uni" src="assets/unifesp.png" alt="UNIFESP">
+        <span class="years">2025 — 2028</span>
+      </div>
+      <h2 class="h-lg anim d1">Ciência da Computação</h2>
+      <p class="sub-uni anim d1">UNIFESP · Instituto de Ciência e Tecnologia (São José dos Campos)</p>
+      <div class="tags anim d2">
+        <span class="tag">Dupla formação · BCT + CC</span>
+        <span class="tag">5º semestre</span>
+        <span class="tag">Previsão Dez/2028</span>
+      </div>
+      <div class="highlight-card anim d3">
+        <div class="card-eyebrow">Curso Sequencial Concluído · UNIFESP</div>
+        <p><strong>Certificado em Ciência de Dados</strong> — formação concedida após concluir a trilha de Algoritmos, Banco de Dados, Probabilidade, Inferência &amp; Regressão e Inteligência Artificial.</p>
+      </div>
+      <div class="monitoria anim d4">
+        <h5>Vivência Acadêmica &amp; Didática</h5>
+        <p>Monitor de <strong>Cálculo I</strong> e <strong>Lógica de Programação</strong> — ajudando calouros a destravar raciocínio matemático, algoritmos e código.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · COMPETÊNCIAS, CURSOS & IDIOMAS -->
+  <section class="slide" id="s3">
+    <div class="half-right"></div><div class="divider"></div>
+    <div class="label">Competências · Desenvolvimento, Estatística &amp; Engenharia</div>
+    <img class="logo" src="assets/embraer_logo.svg" alt="Embraer">
+
+    <div class="left">
+      <h2 class="h-lg anim">Repertório &amp;<br>formação contínua</h2>
+      <div class="anim d1">
+        <div class="sec-h">No dia a dia</div>
+        <div class="chips soft">
+          <span>Autoaprendizagem</span>
+          <span>Raciocínio analítico</span>
+          <span>Trabalho em equipe</span>
+          <span>Didática</span>
+        </div>
+      </div>
+      <div class="anim d2">
+        <div class="sec-h">Cursos &amp; Certificações</div>
+        <ul class="certs">
+          <li>Certificado em Ciência de Dados<span>UNIFESP</span></li>
+          <li>Orientação a Objetos com Java<span>ITA</span></li>
+          <li>Linguagem Rust<span>Udemy</span></li>
+          <li>Six Sigma Green Belt<span>RL&amp;Associados</span></li>
+          <li>Versionamento com Git e GitHub<span>DIO</span></li>
+        </ul>
+      </div>
+      <div class="lang-box anim d3">
+        <strong>Português</strong> Nativo &nbsp;·&nbsp; <strong>Inglês</strong> Intermediário <span>(leitura técnica de documentação, código e artigos)</span>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="callout anim d1">
+        Meu foco principal está em <strong>Desenvolvimento de Software</strong>, <strong>Análise Estatística</strong> e <strong>Dados</strong> — unindo base sólida de algoritmos e código testável para resolver problemas reais.
+      </div>
+      <div class="anim d2">
+        <div class="sec-h">Linguagens &amp; Sistemas</div>
+        <div class="chips"><span>Python</span><span>SQL</span><span>C / C++</span><span>Rust</span><span>Go</span><span>Java</span><span>Shell / Bash</span></div>
+      </div>
+      <div class="anim d3">
+        <div class="sec-h">Análise Estatística, Dados &amp; ML</div>
+        <div class="chips"><span>Pandas</span><span>scikit-learn</span><span>XGBoost</span><span>Inferência &amp; Regressão</span><span>Testes de Hipóteses</span><span>EDA</span><span>Excel Intermediário</span></div>
+      </div>
+      <div class="anim d4">
+        <div class="sec-h">Engenharia, Automação &amp; Ferramentas</div>
+        <div class="chips"><span>Linux</span><span>Git / GitHub</span><span>APIs REST</span><span>Testes Automatizados</span><span>Docker</span><span>Spec-Driven Dev</span></div>
+      </div>
+      <div class="sdd-note anim d5">
+        <strong>Qualidade de software &amp; Spec-Driven Dev:</strong> automação de rotinas e saneamento de dados em Linux/Python, consultas de integridade em SQL e fluxo estruturado com agentes de IA (<em>Claude Code</em>, <em>OpenCode</em>), testes e documentação técnica.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · DOIS PROJETOS NA PRÁTICA -->
+  <section class="slide" id="s4">
+    <div class="half-right"></div><div class="divider"></div>
+    <div class="label">Na Prática · Projetos de Engenharia, Dados &amp; Estatística</div>
+    <img class="logo" src="assets/embraer_logo.svg" alt="Embraer">
+
+    <div class="col left">
+      <div class="proj-meta anim">
+        <span class="proj-eyebrow">Projeto 01 · Engenharia de ML &amp; Testes</span>
+        <a class="repo" href="https://github.com/brenoprato/supervised-learning-burnout-study" target="_blank" rel="noopener">supervised-learning-burnout-study ↗</a>
+      </div>
+      <h2 class="proj-title anim d1">Pipeline de predição de burnout</h2>
+      <p class="proj-desc anim d1">Pipeline modular em Python sobre <strong>3.157 trabalhadores</strong> (EDA, tratamento de anomalias, validação cruzada e interface de scoring), protegido por <strong>111 testes automatizados</strong>.</p>
+
+      <div class="chart-box anim d2">
+        <div class="chart-title">Erro médio (MAE) · menor é melhor</div>
+        <div class="mini-chart">
+          <div class="bar-row win"><span class="nm">Regressão Linear</span><div class="track"><div class="fill" style="--w:95.5%"></div></div><span class="val">0,635</span></div>
+          <div class="bar-row"><span class="nm">XGBoost</span><div class="track"><div class="fill" style="--w:96.2%"></div></div><span class="val">0,640</span></div>
+          <div class="bar-row"><span class="nm">Random Forest</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="val">0,665</span></div>
+        </div>
+      </div>
+
+      <div class="takeaway anim d3">
+        <strong>Simplicidade validada em código:</strong> o modelo linear superou algoritmos complexos, com regras de transformação garantidas contra regressões e documentadas.
+      </div>
+
+      <div class="tech-chips anim d4">
+        <span>Python</span><span>Pandas</span><span>scikit-learn</span><span>XGBoost</span><span>K-Fold CV</span><span>111 Testes</span>
+      </div>
+    </div>
+
+    <div class="col right">
+      <div class="proj-meta anim">
+        <span class="proj-eyebrow">Projeto 02 · Inferência &amp; Análise Estatística</span>
+        <a class="repo" href="https://github.com/brenoprato/working-hours-on-wellbeing" target="_blank" rel="noopener">working-hours-on-wellbeing ↗</a>
+      </div>
+      <h2 class="proj-title anim d1">Horas de trabalho e bem-estar</h2>
+      <p class="proj-desc anim d1">Consolidação e limpeza de indicadores de <strong>130 países</strong> em Python para investigar estatisticamente se jornadas maiores reduzem o bem-estar ou se isso é apenas reflexo do PIB.</p>
+
+      <div class="chart-box anim d2">
+        <div class="chart-title">Bem-estar médio por jornada · escala 0–10</div>
+        <div class="mini-chart">
+          <div class="bar-row win"><span class="nm">Reduzida (&lt;35h)</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="val">6,10</span></div>
+          <div class="bar-row"><span class="nm">Padrão (35–40h)</span><div class="track"><div class="fill" style="--w:93.1%"></div></div><span class="val">5,68</span></div>
+          <div class="bar-row"><span class="nm">Estendida (&gt;40h)</span><div class="track"><div class="fill" style="--w:86.1%"></div></div><span class="val">5,25</span></div>
+        </div>
+      </div>
+
+      <div class="takeaway anim d3">
+        <strong>Causa raiz com rigor estatístico:</strong> aplicando normalidade, Spearman e regressão múltipla (<strong>R² = 0,729</strong> · <strong>p = 0,007</strong>), o efeito se manteve mesmo controlando renda e suporte social.
+      </div>
+
+      <div class="tech-chips anim d4">
+        <span>Python</span><span>Pandas</span><span>SciPy</span><span>Statsmodels</span><span>Spearman ρ = −0,42</span><span>Teste de Hipóteses</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · PILAR EMBRAER + POR QUE A EMBRAER + CONTATOS -->
+  <section class="slide" id="s5">
+    <div class="half-right"></div><div class="divider"></div>
+    <div class="label">Cultura &amp; Propósito · Programa de Estágio 2027</div>
+    <img class="logo" src="assets/embraer_logo.svg" alt="Embraer">
+
+    <div class="left">
+      <div class="eyebrow anim">Pilar de Cultura Embraer</div>
+      <div class="qmark anim">“</div>
+      <h2 class="headline anim d1">Trate a complexidade<br>com simplicidade.</h2>
+      <p class="desc anim d2">Cresci em São José dos Campos e vivi no <strong>Colégio Embraer</strong> o início da minha trajetória em tecnologia. Quero dar meu primeiro passo profissional na Embraer para aprender em uma referência global de engenharia e somar ao time com o que tenho de mais forte: <strong>desenvolvimento, automação e análise estatística</strong> para apoiar decisões e simplificar rotinas.</p>
+      <div class="closing anim d3">
+        <div class="thanks">Obrigado pela atenção!</div>
+        <div class="contacts">
+          <a class="contact-link" href="https://www.linkedin.com/in/breno-porto/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>linkedin.com/in/breno-porto</span>
+          </a>
+          <a class="contact-link" href="https://github.com/brenoprato" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            <span>github.com/brenoprato</span>
+          </a>
+          <a class="contact-link" href="mailto:brenoppprado@gmail.com">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>brenoppprado@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="item anim d1">
+        <div class="t"><b>01</b>Entender os porquês antes de agir</div>
+        <div class="p">Investigar a causa raiz nos dados — com estatística, testes de hipóteses e validação — antes de tirar conclusões ou sair codando.</div>
+      </div>
+      <div class="item anim d2">
+        <div class="t"><b>02</b>Focar sempre no que agrega valor</div>
+        <div class="p">Usar Python, SQL e automação para reduzir trabalho manual, organizar indicadores confiáveis e facilitar o dia a dia da equipe.</div>
+      </div>
+      <div class="item anim d3">
+        <div class="t"><b>03</b>Buscar a excelência, evitando o preciosismo</div>
+        <div class="p">Priorizar soluções diretas, testáveis e bem documentadas — como quando uma regressão linear bem validada resolve melhor que um modelo caixa-preta.</div>
+      </div>
+      <div class="avail anim d4">SJC · Presencial / Híbrido · Inglês Intermediário · Formação Dez/2028</div>
+    </div>
+  </section>
+
+</main>
+</div>
+<div id="progress"></div>
+<div id="counter"><a href="Breno_Prado_Apresentacao_Embraer.pdf" target="_blank" rel="noopener">PDF</a><span id="page-num"></span></div>
+<div id="hint">← → navegar · F tela cheia</div>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  const progress = document.getElementById('progress');
+  const pageNum = document.getElementById('page-num');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+
+  function fit(){
+    const w = (window.visualViewport ? visualViewport.width : document.documentElement.clientWidth) || innerWidth;
+    const h = (window.visualViewport ? visualViewport.height : document.documentElement.clientHeight) || innerHeight;
+    const s = Math.min(w / 1600, h / 900);
+    deck.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('active', k === i));
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    pageNum.textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  addEventListener('click', e => {
+    if (e.button !== 0 || e.target.closest('a, button')) return;
+    show(e.clientX > innerWidth / 3 ? i + 1 : i - 1);
+  });
+  let touchX = null;
+  addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    touchX = null;
+  }, { passive: true });
+  addEventListener('resize', fit);
+  addEventListener('orientationchange', fit);
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+  setTimeout(() => { document.getElementById('hint').style.opacity = 0; }, 4000);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>
