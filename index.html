@@ -39,6 +39,7 @@
   .half-right{position:absolute;top:0;bottom:0;left:50%;right:0;background:var(--bg-2)}
   .rule{width:200px;height:3px;background:var(--accent);border-radius:2px}
   strong{color:var(--ink);font-weight:600}
+  em{font-style:italic;padding-right:1.5px}
 
   /* enter animations */
   .slide .anim{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -69,10 +70,10 @@
   #s1 .caption-pill{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font:500 15px/1 var(--mono);letter-spacing:.03em;color:var(--label)}
 
   /* ---------- 2 · MINHA TRAJETÓRIA ---------- */
-  #s2 .col{position:absolute;top:118px;bottom:52px;display:flex;flex-direction:column;justify-content:center}
+  #s2 .col{position:absolute;top:118px;bottom:52px;display:flex;flex-direction:column;justify-content:flex-start;padding-top:58px}
   #s2 .col.left{left:80px;width:650px}
   #s2 .col.right{left:880px;right:80px}
-  #s2 .top-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  #s2 .top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
   #s2 .m-logo{height:48px;width:auto;object-fit:contain}
   #s2 .m-logo.uni{height:52px}
   #s2 .year-pill{background:var(--accent-bg);color:var(--brand);border:1px solid var(--accent-soft);border-radius:999px;padding:7px 14px;font:600 15px/1 var(--mono);letter-spacing:.04em}
@@ -83,10 +84,12 @@
   #s2 .milestones li:last-child{border-bottom:1px solid var(--line)}
   #s2 .milestones li span.n{font:500 15px/1 var(--mono);color:var(--accent);min-width:26px}
 
-  #s2 .game-card{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 22px -14px rgba(20,20,40,.18)}
+  #s2 .game-card{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 22px -14px rgba(20,20,40,.18);transition:border-color .2s}
+  #s2 .game-card:hover{border-color:var(--accent)}
   #s2 .game-thumb{width:124px;aspect-ratio:4/3;border-radius:9px;background:#000 url('assets/scratch/menu.png') center/cover;image-rendering:pixelated;flex:none;border:2px solid #fff;box-shadow:0 8px 18px -6px rgba(0,0,0,.35)}
   #s2 .game-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
   #s2 .game-head strong{font-size:20px;color:var(--ink)}
+  #s2 .game-head .ext{font:500 14px/1 var(--mono);color:var(--brand)}
   #s2 .game-head img{width:22px;height:22px;image-rendering:pixelated}
   #s2 .cert-badge{background:var(--brand);color:#fff;font:600 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-left:auto}
   #s2 .game-desc{font:400 17.5px/1.4 var(--sans);color:var(--body)}
@@ -146,13 +149,13 @@
   #s4 .item .p{margin:10px 0 0 40px;padding:13px 18px;border-left:3px solid var(--accent-soft);background:#fff;border-radius:0 12px 12px 0;font:400 19.5px/1.45 var(--sans);color:var(--body)}
 
   /* ---------- 5 · ENCERRAMENTO ---------- */
-  #s5 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px}
+  #s5 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
   #s5 .top-badge{background:var(--accent-bg);border:1.5px solid var(--accent-soft);color:var(--brand);border-radius:999px;padding:9px 20px;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
   #s5 .h-xl{font:400 94px/1.05 var(--serif);letter-spacing:-.015em;color:var(--ink)}
   #s5 .rule{width:190px;margin:26px 0 22px}
   #s5 .closing-text{font:400 22px/1.5 var(--sans);color:var(--body);max-width:780px}
-  #s5 .contacts{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-  #s5 .c-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font:500 16px/1 var(--mono);color:var(--ink);box-shadow:0 10px 24px -14px rgba(11,99,193,.22);transition:border-color .2s,color .2s}
+  #s5 .contacts{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  #s5 .c-pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font:500 15px/1 var(--mono);color:var(--ink);box-shadow:0 10px 24px -14px rgba(11,99,193,.22);transition:border-color .2s,color .2s}
   #s5 .c-pill:hover{border-color:var(--accent);color:var(--brand)}
   #s5 .c-pill svg{width:18px;height:18px;flex:none;color:var(--brand)}
   #s5 .avail{margin-top:18px;font:500 14.5px/1 var(--mono);color:var(--brand);background:#fff;border:1.5px solid var(--accent-soft);border-radius:999px;padding:10px 20px}
@@ -250,17 +253,18 @@
         <li class="anim d3"><span class="n">02</span><span><strong>Simula Jovem ONU</strong> — Debate, escuta ativa e comunicação entre diferentes visões.</span></li>
         <li class="anim d4"><span class="n">03</span><span><strong>Itinerário Formativo de Exatas</strong> — Base lógica e analítica que me levou à computação.</span></li>
       </ul>
-      <div class="game-card anim d5">
+      <a class="game-card anim d5" href="https://scratch.mit.edu/projects/667952127" target="_blank" rel="noopener">
         <div class="game-thumb"></div>
         <div>
           <div class="game-head">
             <strong>Space Shooters</strong>
             <img src="assets/scratch/nave.png" alt="">
+            <span class="ext">↗</span>
             <span class="cert-badge">Certificado</span>
           </div>
           <p class="game-desc">Jogo feito em trio; escolhido pelo líder técnico para apresentar o laboratório a visitantes.</p>
         </div>
-      </div>
+      </a>
     </div>
 
     <div class="col right">
@@ -409,6 +413,10 @@
       <div class="rule anim d2"></div>
       <p class="closing-text anim d2">Quero dar meu primeiro passo profissional na empresa que fez parte da minha formação — aprendendo com a equipe e contribuindo com dedicação, análise e automação no dia a dia.</p>
       <div class="contacts anim d3">
+        <a class="c-pill" href="https://brenoprato.github.io/portfolio/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>brenoprato.github.io/portfolio</span>
+        </a>
         <a class="c-pill" href="https://www.linkedin.com/in/breno-porto/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
           <span>linkedin.com/in/breno-porto</span>
